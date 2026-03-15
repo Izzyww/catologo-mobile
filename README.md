@@ -1,50 +1,47 @@
-# Welcome to your Expo app 👋
+# Catálogo Mobile - Produtos por Categoria
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App em React Native (Expo) que lista produtos da API DummyJSON, separado em abas masculino/feminino. Tem login simulado, tela de detalhes e logout.
 
-## Get started
+## Tecnologias
 
-1. Install dependencies
+- React Native + Expo
+- Axios (chamadas na API)
+- Redux Toolkit (login/logout)
+- React Navigation (telas e abas)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Como rodar
 
 ```bash
-npm run reset-project
+cd my-app
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Abre no navegador com `w` ou escaneia o QR code no Expo Go. Se aparecer tela errada, tenta `npx expo start --clear`.
 
-## Learn more
+**Login:** qualquer email com @ e senha com 6+ caracteres (ex: teste@email.com / 123456). Depois é só usar as abas e clicar no produto pra ver detalhes. Botão Sair no topo volta pro login.
 
-To learn more about developing your project with Expo, look at the following resources:
+## O que tem no app
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Login com validação (email e senha mínima), dados guardados no Redux
+- Duas abas (Masculino e Feminino) com produtos da API por categoria
+- Tela de detalhes com nome, foto, descrição, preço e desconto
+- Logout que limpa e volta pro login
 
-## Join the community
+## Estrutura
 
-Join our community of developers creating universal apps.
+- `src/screens` — LoginScreen, ProductListScreen, ProductDetailScreen
+- `src/components` — ProductCard
+- `src/services` — cliente Axios (dummyjson.com)
+- `src/navigation` — AppNavigator (stack + tabs)
+- `src/store` — Redux (authSlice + store)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Prints
+
+*(screenshots das telas)*
+
+## API
+
+DummyJSON: https://dummyjson.com  
+Endpoints usados: `/products/category/{categoria}` e `/products/{id}`  
+Categorias: mens-shirts, mens-shoes, mens-watches, womens-bags, womens-dresses, womens-jewellery, womens-shoes, womens-watches.
