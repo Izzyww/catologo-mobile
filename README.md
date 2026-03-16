@@ -36,10 +36,6 @@ Abre no navegador com `w` ou escaneia o QR code no Expo Go. Se aparecer tela err
 - `src/navigation` — AppNavigator (stack + tabs)
 - `src/store` — Redux (authSlice + store)
 
-## Prints
-
-*(screenshots das telas)*
-
 ## API
 
 DummyJSON: https://dummyjson.com  
